@@ -1,430 +1,264 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>JIKU IT-Solutions – Ausbildung</title>
-    <meta
-      name="description"
-      content="Interesse an IT? Starte deine Ausbildung bei JIKU IT-Solutions."
-    />
-    <style>
-      :root {
-        --bg: #0d1117;
-        --line: #2a313c;
-        --text: #e6edf3;
-        --muted: #8b949e;
-        --accent: #3ddc97;
-        --warn: #ffb86b;
-        --warn-bg: #1f1a14;
-        --radius: 14px;
-        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JIKU IT-Solutions – Ausbildung</title>
+  <meta name="description" content="Interesse an IT? Starte deine Ausbildung bei JIKU IT-Solutions.">
+  <style>
+    :root {
+      --blue: #24409b;
+      --blue-light: #3a59b8;
+      --yellow: #ffc83a;
+      --ink: #1d1d1f;
+      --bar: #262626;
+      --panel: #eceef5;
+      --muted: #4a4f5c;
+      --white: #fff;
+      --heavy: "Archivo Black", "Arial Black", system-ui, sans-serif;
+      --sans: "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
 
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-      html {
-        scroll-behavior: smooth;
-      }
+    html { scroll-behavior: smooth; }
 
-      body {
-        font-family: var(--sans);
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-      }
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 1.05rem;
+    }
 
-      .wrap {
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 0 22px;
-      }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
 
-      a {
-        color: var(--accent);
-      }
+    a { color: var(--blue); }
 
-      header {
-        padding: 22px 0;
-      }
-      .logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 800;
-        font-size: 1.15rem;
-        color: var(--text);
-        text-decoration: none;
-      }
-      .logo-mark {
-        width: 34px;
-        height: 34px;
-        border-radius: 8px;
-        background: var(--accent);
-        color: var(--bg);
-        display: grid;
-        place-items: center;
-        font-size: 0.95rem;
-      }
-      .logo small {
-        font-weight: 500;
-        color: var(--muted);
-      }
+    .btn {
+      display: inline-block;
+      background: var(--yellow); color: var(--ink);
+      font-weight: 700; text-decoration: none;
+      padding: 12px 22px;
+    }
+    .btn:hover { background: #ffd666; }
 
-      .hero {
-        padding: 56px 0 72px;
-      }
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--blue); color: var(--white);
+      padding: 40px 0 48px;
+    }
+    .hero::before {
+      content: ""; position: absolute; top: 0; right: 0;
+      width: 38%; height: 70%;
+      background: repeating-linear-gradient(var(--blue-light) 0 14px, transparent 14px 28px);
+    }
+    .hero .wrap { position: relative; }
+    .eyebrow {
+      font-family: var(--heavy); font-size: .72rem;
+      text-transform: uppercase; letter-spacing: .02em;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: var(--heavy); font-weight: 900;
+      font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.15;
+      margin-bottom: 22px;
+    }
+    h1 span { color: var(--yellow); }
+    .lead { font-size: 1.15rem; max-width: 36ch; margin-bottom: 28px; }
 
-      h1 {
-        font-size: clamp(2.2rem, 7vw, 3.6rem);
-        line-height: 1.08;
-        letter-spacing: -0.02em;
-        margin-bottom: 18px;
-      }
-      .lead {
-        color: var(--muted);
-        font-size: 1.1rem;
-        margin-bottom: 28px;
-        max-width: 40ch;
-      }
+    .terminal {
+      background: var(--bar); color: var(--white);
+      font-family: var(--mono); font-size: 1.05rem;
+      padding: 14px 0;
+    }
+    .terminal b { color: var(--yellow); font-weight: 400; }
+    .terminal .cursor {
+      display: inline-block; width: .6em; height: 1.1em;
+      background: var(--yellow); vertical-align: text-bottom; margin-left: 6px;
+    }
 
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--accent);
-        color: #062a1b;
-        font-weight: 700;
-        font-size: 1.05rem;
-        text-decoration: none;
-        padding: 14px 24px;
-        border-radius: 999px;
-      }
-      .btn:hover {
-        background: #5ee6ab;
-      }
+    section { padding: 48px 0 0; }
+    h2 {
+      font-family: var(--heavy); font-weight: 900; color: var(--blue);
+      font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.2; margin-bottom: 12px;
+    }
+    .sub { color: var(--muted); margin-bottom: 24px; }
 
-      section {
-        padding: 48px 0;
-      }
-      h2 {
-        font-size: clamp(1.5rem, 4vw, 2rem);
-        margin-bottom: 10px;
-        letter-spacing: -0.01em;
-      }
-      .sub {
-        color: var(--muted);
-        margin-bottom: 24px;
-      }
+    .warning {
+      background: var(--panel);
+      border-left: 10px solid var(--yellow);
+      padding: 28px;
+      margin-bottom: 8px;
+    }
 
-      .jobs {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 24px;
-      }
-      .jobs h3 {
-        font-size: 1.08rem;
-        margin-bottom: 6px;
-      }
-      .jobs p {
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
+    details { border-bottom: 2px solid var(--panel); }
+    summary {
+      cursor: pointer; list-style: none; padding: 16px 0;
+      font-weight: 700; color: var(--blue);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: var(--heavy); font-size: 1.3rem; }
+    details[open] summary::after { content: "−"; }
+    .details-body { padding-bottom: 20px; color: var(--muted); }
+    .details-body p + p, .details-body p + ul, .details-body ul + p { margin-top: 12px; }
+    .details-body ul { padding-left: 20px; }
+    .details-body li { margin: 6px 0; }
+    .details-body strong { color: var(--ink); }
 
-      .perks {
-        list-style: none;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 12px 24px;
-      }
-      .perks li {
-        padding-left: 28px;
-        position: relative;
-      }
-      .perks li::before {
-        content: "✓";
-        position: absolute;
-        left: 0;
-        top: 0;
-        color: var(--accent);
-        font-weight: 700;
-      }
+    .jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
+    .jobs article { border-top: 5px solid var(--blue); padding-top: 14px; }
+    .jobs h3 { color: var(--blue); font-size: 1.05rem; line-height: 1.35; margin-bottom: 10px; }
 
-      .warning {
-        background: var(--warn-bg);
-        border-left: 4px solid var(--warn);
-        border-radius: var(--radius);
-        padding: 28px;
-        margin-bottom: 12px;
-      }
-      .warning h2 {
-        color: var(--warn);
-        margin-bottom: 12px;
-      }
-      .warning p {
-        color: #d0c3b3;
-      }
+    .perks { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 24px; }
+    .perks li { padding-left: 26px; position: relative; }
+    .perks li::before {
+      content: "✓"; position: absolute; left: 0; top: 0;
+      color: var(--blue); font-weight: 700;
+    }
 
-      details {
-        border-bottom: 1px solid var(--line);
-      }
-      summary {
-        cursor: pointer;
-        list-style: none;
-        padding: 18px 0;
-        font-weight: 600;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      summary::after {
-        content: "+";
-        font-size: 1.3rem;
-        color: var(--accent);
-      }
-      details[open] summary::after {
-        content: "−";
-      }
-      .details-body {
-        padding-bottom: 20px;
-        color: var(--muted);
-      }
-      .details-body p + p,
-      .details-body p + ul,
-      .details-body ul + p {
-        margin-top: 12px;
-      }
-      .details-body ul {
-        padding-left: 20px;
-      }
-      .details-body li {
-        margin: 6px 0;
-      }
-      .details-body strong {
-        color: var(--text);
-      }
+    .cta {
+      background: var(--panel);
+      margin-top: 48px; padding: 36px 28px;
+    }
+    .cta .sub { max-width: 46ch; color: var(--ink); }
+    .contact { margin-top: 16px; color: var(--muted); font-size: .95rem; }
 
-      .cta {
-        text-align: center;
-      }
-      .cta .sub {
-        margin-left: auto;
-        margin-right: auto;
-        max-width: 46ch;
-      }
-      .contact {
-        margin-top: 18px;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+      padding: 32px 0 44px;
+    }
+    .logo { display: inline-flex; align-items: flex-end; gap: 4px; text-decoration: none; }
+    .logo-word {
+      font-family: var(--heavy); font-style: italic; font-size: 2rem; line-height: 1;
+      background: repeating-linear-gradient(var(--blue) 0 3px, transparent 3px 5px);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .logo-sub {
+      color: var(--blue); font-size: .9rem; font-weight: 700;
+      border-bottom: 2px solid var(--blue); padding-bottom: 2px;
+    }
+    .slogan { font-family: var(--heavy); color: var(--blue); font-size: .95rem; }
+    .copy { width: 100%; color: var(--muted); font-size: .85rem; }
 
-      footer {
-        padding: 28px 0 40px;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        font-size: 0.85rem;
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
+    @media (max-width: 560px) {
+      .hero::before { width: 45%; height: 35%; }
+    }
 
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-      }
-    </style>
-  </head>
-  <body>
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
     <div class="wrap">
-      <header>
-        <a class="logo" href="#">
-          <span class="logo-mark">JK</span>
-          <span>JIKU <small>IT-Solutions</small></span>
-        </a>
-      </header>
-
-      <main>
-        <div class="hero">
-          <h1>Interesse an IT?<br />Bewirb dich hier.</h1>
-          <p class="lead">
-            Starte deine Ausbildung bei JIKU IT-Solutions – mit echten
-            Projekten, einem Team, das dich mitnimmt, und Zukunft inklusive.
-          </p>
-          <a class="btn" href="#bewerben">Jetzt bewerben →</a>
-        </div>
-
-        <section aria-labelledby="warnung">
-          <div class="warning">
-            <h2 id="warnung">
-              Du hast gerade einen wildfremden QR-Code gescannt.
-            </h2>
-            <p>
-              Diesmal hattest du Glück – hier wartet nur ein Ausbildungsplatz
-              auf dich. Aber nicht jeder QR-Code meint es so gut mit dir. Du
-              willst erfahren, wie QR-Codes funktionieren oder warum sie
-              gefährlich sein können? Genau sowas lernst du bei uns.
-            </p>
-          </div>
-
-          <details>
-            <summary>Wie funktioniert ein QR-Code eigentlich?</summary>
-            <div class="details-body">
-              <p>
-                Ein QR-Code („Quick Response“) ist ein zweidimensionaler
-                Barcode. Statt Strichen speichert er Daten in einem Raster aus
-                hellen und dunklen Quadraten, den <strong>Modulen</strong>.
-              </p>
-              <ul>
-                <li>
-                  <strong>Positionsmarker:</strong> Die 3 großen Quadrate in den
-                  Ecken zeigen der Kamera, wo der Code liegt und wie er gedreht
-                  ist.
-                </li>
-                <li>
-                  <strong>Daten:</strong> Der Inhalt – meist eine URL – wird
-                  binär codiert und auf die Module verteilt.
-                </li>
-                <li>
-                  <strong>Fehlerkorrektur:</strong> Dank Reed-Solomon-Verfahren
-                  bleibt ein Code lesbar, selbst wenn bis zu 30 % beschädigt
-                  oder verdeckt sind.
-                </li>
-              </ul>
-              <p>
-                Das Smartphone liest das Muster, decodiert die Bits und öffnet
-                den Inhalt – oft mit nur einem Tipp.
-              </p>
-            </div>
-          </details>
-
-          <details>
-            <summary>Warum können QR-Codes gefährlich sein?</summary>
-            <div class="details-body">
-              <p>
-                Das Problem: Du siehst einem QR-Code nicht an, wohin er führt.
-                Genau das nutzen Angreifer aus – man nennt das
-                <strong>Quishing</strong> (QR-Phishing).
-              </p>
-              <ul>
-                <li>
-                  <strong>Gefälschte Webseiten:</strong> Täuschend echte
-                  Login-Seiten von Banken oder Paketdiensten, die deine
-                  Zugangsdaten abgreifen.
-                </li>
-                <li>
-                  <strong>Überklebte Codes:</strong> An Parkautomaten oder
-                  Ladesäulen werden echte Codes mit falschen überklebt, um
-                  Zahlungen umzuleiten.
-                </li>
-                <li>
-                  <strong>Schadsoftware:</strong> Links, die dich zum Download
-                  manipulierter Apps verleiten.
-                </li>
-              </ul>
-            </div>
-          </details>
-
-          <details>
-            <summary>Wie schütze ich mich?</summary>
-            <div class="details-body">
-              <ul>
-                <li>
-                  Vor dem Öffnen die <strong>angezeigte URL prüfen</strong> –
-                  passt die Adresse zum Absender?
-                </li>
-                <li>
-                  Auf <strong>aufgeklebte Codes</strong> achten, besonders an
-                  Automaten.
-                </li>
-                <li>
-                  <strong>Keine Passwörter oder Zahlungsdaten</strong> auf
-                  Seiten eingeben, die du per QR-Code erreicht hast.
-                </li>
-                <li>Keine Apps aus unbekannten Quellen installieren.</li>
-              </ul>
-              <p>
-                Und wenn du Lust hast, Systeme gegen genau solche Angriffe
-                abzusichern: <a href="#bewerben">Bewirb dich bei uns.</a>
-              </p>
-            </div>
-          </details>
-        </section>
-
-        <section aria-labelledby="berufe">
-          <h2 id="berufe">Unsere Ausbildungsberufe</h2>
-          <p class="sub">3 Wege in die IT – such dir deinen aus.</p>
-          <div class="jobs">
-            <article>
-              <h3>Fachinformatiker/in Anwendungsentwicklung</h3>
-              <p>
-                Du programmierst Software, Apps und Webanwendungen für echte
-                Kunden.
-              </p>
-            </article>
-            <article>
-              <h3>Fachinformatiker/in Systemintegration</h3>
-              <p>
-                Du baust Netzwerke, betreust Server und sorgst für
-                IT-Sicherheit.
-              </p>
-            </article>
-            <article>
-              <h3>Kaufmann/-frau für IT-System-Management</h3>
-              <p>
-                Du verbindest Technik und Kunden – von der Beratung bis zum
-                Angebot.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section aria-labelledby="vorteile">
-          <h2 id="vorteile">Warum JIKU?</h2>
-          <p class="sub">Weil Ausbildung mehr sein sollte als Kaffee kochen.</p>
-          <ul class="perks">
-            <li>Echte Projekte ab dem ersten Tag</li>
-            <li>Feste Ansprechperson, die sich Zeit für dich nimmt</li>
-            <li>Moderne Hardware für deine Arbeit</li>
-            <li>Flexible Arbeitszeiten</li>
-            <li>Gute Übernahmechancen nach der Ausbildung</li>
-            <li>Team-Events und ein junges Team</li>
-          </ul>
-        </section>
-
-        <section id="bewerben" class="cta" aria-labelledby="cta-title">
-          <h2 id="cta-title">Bereit für deinen Start in die IT?</h2>
-          <p class="sub">
-            Kein Anschreiben-Marathon nötig: Schick uns einfach deinen
-            Lebenslauf und ein paar Sätze, warum IT dein Ding ist.
-          </p>
-          <a
-            class="btn"
-            href="mailto:ausbildung@jiku-it.example?subject=Bewerbung%20Ausbildung"
-            >Bewerbung senden →</a
-          >
-          <p class="contact">
-            oder per Mail an
-            <a href="mailto:ausbildung@jiku-it.example"
-              >ausbildung@jiku-it.example</a
-            >
-          </p>
-        </section>
-      </main>
-
-      <footer>
-        <span>© 2026 JIKU IT-Solutions</span>
-        <span>Nimm deine Zukunft selber in die Hand!</span>
-      </footer>
+      <p class="eyebrow">Ausbildung bei JIKU IT-Solutions</p>
+      <h1>Interesse an IT?<br><span>Bewirb dich hier.</span></h1>
+      <p class="lead">Starte deine Ausbildung bei JIKU IT-Solutions – mit echten Projekten, einem Team, das dich mitnimmt, und Zukunft inklusive.</p>
+      <a class="btn" href="#bewerben">Jetzt bewerben →</a>
     </div>
-  </body>
+  </header>
+
+  <div class="terminal" aria-hidden="true">
+    <div class="wrap"><b>&gt;</b> dein_einstieg.bewerben()<span class="cursor"></span></div>
+  </div>
+
+  <main class="wrap">
+    <section aria-labelledby="warnung">
+      <div class="warning">
+        <h2 id="warnung">Du hast gerade einen wildfremden QR-Code gescannt.</h2>
+        <p>Diesmal hattest du Glück – hier wartet nur ein Ausbildungsplatz auf dich. Aber nicht jeder QR-Code meint es so gut mit dir. Du willst erfahren, wie QR-Codes funktionieren oder warum sie gefährlich sein können? Genau sowas lernst du bei uns.</p>
+      </div>
+
+      <details>
+        <summary>Wie funktioniert ein QR-Code eigentlich?</summary>
+        <div class="details-body">
+          <p>Ein QR-Code („Quick Response“) ist ein zweidimensionaler Barcode. Statt Strichen speichert er Daten in einem Raster aus hellen und dunklen Quadraten, den <strong>Modulen</strong>.</p>
+          <ul>
+            <li><strong>Positionsmarker:</strong> Die 3 großen Quadrate in den Ecken zeigen der Kamera, wo der Code liegt und wie er gedreht ist.</li>
+            <li><strong>Daten:</strong> Der Inhalt – meist eine URL – wird binär codiert und auf die Module verteilt.</li>
+            <li><strong>Fehlerkorrektur:</strong> Dank Reed-Solomon-Verfahren bleibt ein Code lesbar, selbst wenn bis zu 30 % beschädigt oder verdeckt sind.</li>
+          </ul>
+          <p>Das Smartphone liest das Muster, decodiert die Bits und öffnet den Inhalt – oft mit nur einem Tipp.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Warum können QR-Codes gefährlich sein?</summary>
+        <div class="details-body">
+          <p>Das Problem: Du siehst einem QR-Code nicht an, wohin er führt. Genau das nutzen Angreifer aus – man nennt das <strong>Quishing</strong> (QR-Phishing).</p>
+          <ul>
+            <li><strong>Gefälschte Webseiten:</strong> Täuschend echte Login-Seiten von Banken oder Paketdiensten, die deine Zugangsdaten abgreifen.</li>
+            <li><strong>Überklebte Codes:</strong> An Parkautomaten oder Ladesäulen werden echte Codes mit falschen überklebt, um Zahlungen umzuleiten.</li>
+            <li><strong>Schadsoftware:</strong> Links, die dich zum Download manipulierter Apps verleiten.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Wie schütze ich mich?</summary>
+        <div class="details-body">
+          <ul>
+            <li>Vor dem Öffnen die <strong>angezeigte URL prüfen</strong> – passt die Adresse zum Absender?</li>
+            <li>Auf <strong>aufgeklebte Codes</strong> achten, besonders an Automaten.</li>
+            <li><strong>Keine Passwörter oder Zahlungsdaten</strong> auf Seiten eingeben, die du per QR-Code erreicht hast.</li>
+            <li>Keine Apps aus unbekannten Quellen installieren.</li>
+          </ul>
+          <p>Und wenn du Lust hast, Systeme gegen genau solche Angriffe abzusichern: <a href="#bewerben">Bewirb dich bei uns.</a></p>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="berufe">
+      <h2 id="berufe">Unsere Ausbildungsberufe</h2>
+      <div class="jobs">
+        <article>
+          <h3>Fachinformatiker/in Anwendungsentwicklung</h3>
+          <p>Du schreibst Code und entwickelst Programme, Apps und Webseiten.</p>
+        </article>
+        <article>
+          <h3>Fachinformatiker/in Systemintegration</h3>
+          <p>Du richtest Netzwerke und Server ein und kümmerst dich um die IT-Sicherheit.</p>
+        </article>
+        <article>
+          <h3>Kaufmann/-frau für IT-Systemmanagement</h3>
+          <p>Du berätst Kunden und planst, welche IT sie brauchen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="vorteile">
+      <h2 id="vorteile">Warum JIKU?</h2>
+      <p class="sub">Weil Ausbildung mehr sein sollte als Kaffee kochen.</p>
+      <ul class="perks">
+        <li>Echte Projekte ab dem ersten Tag</li>
+        <li>Feste Ansprechperson, die sich Zeit für dich nimmt</li>
+        <li>Moderne Hardware für deine Arbeit</li>
+        <li>Flexible Arbeitszeiten</li>
+        <li>Gute Übernahmechancen nach der Ausbildung</li>
+        <li>Team-Events und ein junges Team</li>
+      </ul>
+    </section>
+
+    <section id="bewerben" class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Bereit für deinen Start in die IT?</h2>
+      <p class="sub">Kein Anschreiben-Marathon nötig: Schick uns einfach deinen Lebenslauf und ein paar Sätze, warum IT dein Ding ist.</p>
+      <a class="btn" href="mailto:ausbildung@jiku-it.example?subject=Bewerbung%20Ausbildung">Bewerbung senden →</a>
+      <p class="contact">oder per Mail an <a href="mailto:ausbildung@jiku-it.example">ausbildung@jiku-it.example</a></p>
+    </section>
+
+    <footer>
+      <a class="logo" href="#" aria-label="JIKU IT-Solutions">
+        <span class="logo-word">JIKU</span>
+        <span class="logo-sub">IT-Solutions</span>
+      </a>
+      <span class="slogan">Dein Einstieg in die IT.</span>
+      <span class="copy">© 2026 JIKU IT-Solutions</span>
+    </footer>
+  </main>
+</body>
 </html>
